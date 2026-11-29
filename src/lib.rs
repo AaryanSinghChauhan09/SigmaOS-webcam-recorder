@@ -6,7 +6,7 @@
 //! itself is delegated to the driver/media subsystem.
 
 /// Supported pixel formats (V4L2 fourcc names).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum PixelFormat {
     Yuyv,
     Mjpeg,
@@ -26,7 +26,7 @@ impl PixelFormat {
 }
 
 /// A resolution/fps candidate from VIDIOC_ENUM_FMT/FRAMESIZE enumeration.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct VideoFormat {
     pub width: u32,
     pub height: u32,
@@ -35,7 +35,7 @@ pub struct VideoFormat {
 }
 
 /// A detected camera.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CameraDevice {
     pub device_node: String,
     pub name: String,
@@ -69,7 +69,7 @@ impl CameraDevice {
 }
 
 /// Recording lifecycle states.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum RecordState {
     Idle,
     Recording { started_unix: i64 },
@@ -192,6 +192,21 @@ impl WebcamRecorder {
     /// Legacy validation helper.
     pub fn is_valid_camera(dev: &CameraDevice) -> bool {
         dev.device_node.starts_with("/dev/video")
+    }
+
+    /// Persistable snapshot of recorder state.
+    pub fn snapshot(&self) -> (Option<CameraDevice>, Option<VideoFormat>, RecordState, u64) {
+        (self.camera.clone(), self.format, self.state, self.segment_secs)
+    }
+
+    /// Restore recorder state from a snapshot.
+    pub fn restore(camera: Option<CameraDevice>, format: Option<VideoFormat>, state: RecordState, segment_secs: u64) -> Self {
+        let mut r = Self::new();
+        r.camera = camera;
+        r.format = format;
+        r.state = state;
+        r.segment_secs = segment_secs.max(1);
+        r
     }
 }
 
