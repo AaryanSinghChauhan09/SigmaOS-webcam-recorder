@@ -17,17 +17,7 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## Commands
 
-```sh
-usage: sigmaos-webcam-recorder <command> [args]
-commands:
-  attach <device-node> <name>       attach a camera (e.g. /dev/video0 'USB Cam')
-  format <min-fps>                  select best format at >= fps
-  start                              begin recording
-  pause                              pause recording
-  resume                             resume recording
-  stop                               stop recording
-  segment <secs>                     set segment rotation seconds
-  status                             recorder state + elapsed
-```
+`sigmaos-webcam-recorder` — Webcam recorder.
 
-Run `sigmaos-webcam-recorder --help` (or with no arguments) for usage.
+- `record/stop/list/play`
+- State persists under `$XDG_STATE_HOME/sigmaos/` or `$XDG_CONFIG_HOME/sigmaos/`.
