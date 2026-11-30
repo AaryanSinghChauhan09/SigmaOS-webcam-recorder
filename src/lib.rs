@@ -273,4 +273,61 @@ mod tests {
         r.set_segment_secs(10);
         assert!(!r.segment_due(0));
     }
+
+    #[test]
+    fn test_pixel_format_fourcc_codes_aaa() {
+        // Arrange / Assert
+        assert_eq!(PixelFormat::Yuyv.fourcc(), "YUYV");
+        assert_eq!(PixelFormat::Mjpeg.fourcc(), "MJPG");
+        assert_eq!(PixelFormat::Nv12.fourcc(), "NV12");
+        assert_eq!(PixelFormat::Rgb24.fourcc(), "RGB3");
+    }
+
+    #[test]
+    fn test_best_format_respects_min_fps_aaa() {
+        // Arrange
+        let c = cam();
+        // Act / Assert
+        assert!(c.best_format(60).is_none());
+        let f = c.best_format(15).unwrap();
+        assert!(f.fps >= 15);
+    }
+
+    #[test]
+    fn test_camera_without_formats_has_no_best_aaa() {
+        // Arrange
+        let c = CameraDevice::new("/dev/video1", "Empty");
+        // Act / Assert
+        assert!(c.best_format(1).is_none());
+    }
+
+    #[test]
+    fn test_snapshot_restore_roundtrip_aaa() {
+        // Arrange
+        let mut r = WebcamRecorder::new();
+        r.attach_camera(cam());
+        r.select_format(24);
+        r.start(100);
+        // Act
+        let (cam2, fmt2, state2, seg2) = r.snapshot();
+        let r2 = WebcamRecorder::restore(cam2, fmt2, state2, seg2);
+        // Assert
+        assert_eq!(r2.state(), RecordState::Recording { started_unix: 100 });
+        assert_eq!(r2.elapsed(110), 10);
+        let _ = seg2;
+    }
+
+    #[test]
+    fn test_segment_due_after_elapsed_threshold_aaa() {
+        // Arrange
+        let mut r = WebcamRecorder::new();
+        r.attach_camera(cam());
+        r.select_format(24);
+        r.set_segment_secs(5);
+        r.start(0);
+        // Act / Assert
+        assert!(!r.segment_due(4));
+        assert!(r.segment_due(5));
+    }
+
 }
