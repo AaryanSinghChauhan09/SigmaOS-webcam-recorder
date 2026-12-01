@@ -1,5 +1,5 @@
 //! SigmaOS-webcam-recorder — webcam capture manager
-//! (Omarchy `monologue` parity).
+//! (SigmaOS `monologue` parity).
 //!
 //! Camera enumeration model, format/resolution selection, recording
 //! state machine, segment rotation, and output naming. V4L2 capture
