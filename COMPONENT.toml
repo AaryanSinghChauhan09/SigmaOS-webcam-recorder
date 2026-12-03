@@ -4,7 +4,7 @@ tier = 3
 stability = "beta"
 language = "rust"
 description = "Webcam photo / video recorder"
-upstream = ["https://github.com/omacom/monologue"]
+upstream = ["https://github.com/AaryanSinghChauhan09/monologue"]
 
 [contract]
 provides = ["webcam-recorder", "video-preview-engine", "camera-capture"]
