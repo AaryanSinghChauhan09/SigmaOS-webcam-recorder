@@ -83,7 +83,12 @@ pub fn output_filename(unix_secs: i64) -> String {
     let (y, m, d) = civil_from_days(days);
     format!(
         "webcam-{:04}{:02}{:02}-{:02}{:02}{:02}.mkv",
-        y, m, d, secs / 3600, (secs % 3600) / 60, secs % 60
+        y,
+        m,
+        d,
+        secs / 3600,
+        (secs % 3600) / 60,
+        secs % 60
     )
 }
 
@@ -136,7 +141,9 @@ impl WebcamRecorder {
         if matches!(self.state, RecordState::Recording { .. }) {
             return false; // already recording
         }
-        self.state = RecordState::Recording { started_unix: unix_secs };
+        self.state = RecordState::Recording {
+            started_unix: unix_secs,
+        };
         true
     }
 
@@ -153,7 +160,9 @@ impl WebcamRecorder {
     pub fn resume(&mut self, unix_secs: i64) -> bool {
         match self.state {
             RecordState::Paused { .. } => {
-                self.state = RecordState::Recording { started_unix: unix_secs };
+                self.state = RecordState::Recording {
+                    started_unix: unix_secs,
+                };
                 true
             }
             _ => false,
@@ -196,11 +205,21 @@ impl WebcamRecorder {
 
     /// Persistable snapshot of recorder state.
     pub fn snapshot(&self) -> (Option<CameraDevice>, Option<VideoFormat>, RecordState, u64) {
-        (self.camera.clone(), self.format, self.state, self.segment_secs)
+        (
+            self.camera.clone(),
+            self.format,
+            self.state,
+            self.segment_secs,
+        )
     }
 
     /// Restore recorder state from a snapshot.
-    pub fn restore(camera: Option<CameraDevice>, format: Option<VideoFormat>, state: RecordState, segment_secs: u64) -> Self {
+    pub fn restore(
+        camera: Option<CameraDevice>,
+        format: Option<VideoFormat>,
+        state: RecordState,
+        segment_secs: u64,
+    ) -> Self {
         let mut r = Self::new();
         r.camera = camera;
         r.format = format;
@@ -223,18 +242,41 @@ mod tests {
     fn cam() -> CameraDevice {
         let mut c = CameraDevice::new("/dev/video0", "HD Webcam");
         c.formats = vec![
-            VideoFormat { width: 640, height: 480, fps: 30, format: PixelFormat::Mjpeg },
-            VideoFormat { width: 1280, height: 720, fps: 30, format: PixelFormat::Yuyv },
-            VideoFormat { width: 1920, height: 1080, fps: 15, format: PixelFormat::Yuyv },
+            VideoFormat {
+                width: 640,
+                height: 480,
+                fps: 30,
+                format: PixelFormat::Mjpeg,
+            },
+            VideoFormat {
+                width: 1280,
+                height: 720,
+                fps: 30,
+                format: PixelFormat::Yuyv,
+            },
+            VideoFormat {
+                width: 1920,
+                height: 1080,
+                fps: 15,
+                format: PixelFormat::Yuyv,
+            },
         ];
         c
     }
 
     #[test]
     fn test_webcam_validation() {
-        let c = CameraDevice { device_node: "/dev/video0".into(), name: String::new(), formats: vec![] };
+        let c = CameraDevice {
+            device_node: "/dev/video0".into(),
+            name: String::new(),
+            formats: vec![],
+        };
         assert!(WebcamRecorder::is_valid_camera(&c));
-        let bad = CameraDevice { device_node: "/dev/sda".into(), name: String::new(), formats: vec![] };
+        let bad = CameraDevice {
+            device_node: "/dev/sda".into(),
+            name: String::new(),
+            formats: vec![],
+        };
         assert!(!WebcamRecorder::is_valid_camera(&bad));
     }
 
@@ -329,5 +371,4 @@ mod tests {
         assert!(!r.segment_due(4));
         assert!(r.segment_due(5));
     }
-
 }

@@ -3,8 +3,8 @@
 //! Backed by `sigmaos_webcam_recorder::WebcamRecorder`.
 //! Camera/format/state persists as JSON under `$XDG_STATE_HOME/sigmaos/webcam-recorder.json`.
 
-use sigmaos_webcam_recorder::{CameraDevice, RecordState, VideoFormat, WebcamRecorder};
 use serde::{Deserialize, Serialize};
+use sigmaos_webcam_recorder::{CameraDevice, RecordState, VideoFormat, WebcamRecorder};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -23,7 +23,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -31,7 +33,10 @@ fn state_path() -> PathBuf {
 }
 
 fn now_unix() -> i64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
 }
 
 fn load() -> WebcamRecorder {
@@ -50,7 +55,12 @@ fn save(r: &WebcamRecorder) -> Result<(), String> {
         fs::create_dir_all(dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
     }
     let (camera, format, state, segment_secs) = r.snapshot();
-    let s = State { camera, format, state: Some(state), segment_secs };
+    let s = State {
+        camera,
+        format,
+        state: Some(state),
+        segment_secs,
+    };
     let text = serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?;
     fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))
 }
@@ -96,7 +106,10 @@ fn main() {
                 match rec.select_format(fps) {
                     Some(f) => {
                         save(&rec)?;
-                        println!("selected {}x{}@{}fps {:?}", f.width, f.height, f.fps, f.format);
+                        println!(
+                            "selected {}x{}@{}fps {:?}",
+                            f.width, f.height, f.fps, f.format
+                        );
                     }
                     None => return Err("no camera attached or no format meets fps".into()),
                 }
