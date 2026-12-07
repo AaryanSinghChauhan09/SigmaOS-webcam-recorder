@@ -3,7 +3,6 @@ name = "sigmaos_webcam_recorder"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS webcam-recorder component"
 description = "Webcam video capture, microphone audio recording, and preview daemon"
 
 [lib]
