@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-webcam-recorder
+# AGENTS.md — SigmaOS-webcam-recorder
 
 Machine-readable rules for AI agents working in this repository.
 
