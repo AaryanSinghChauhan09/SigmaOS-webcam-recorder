@@ -1,6 +1,6 @@
 ---
 name: sigmaos-webcam-recorder-maintenance
-description: Maintain SigmaOS-webcam-recorder (system): Webcam photo / video recorder
+description: "Maintain SigmaOS-webcam-recorder (system): Webcam photo / video recorder"
 ---
 
 # SigmaOS-webcam-recorder Maintenance & Parity Skill
