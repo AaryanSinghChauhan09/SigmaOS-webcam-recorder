@@ -4,7 +4,7 @@ Webcam photo / video recorder
 
 ## Component contract
 
-- **Provides:** webcam-recorder, video-preview-engine, camera-capture
+- **Provides:** `webcam-recorder`, `video-preview-engine`, `camera-capture`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
