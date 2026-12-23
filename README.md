@@ -3,7 +3,7 @@
 - **Description:** Webcam photo / video recorder
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~548 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `webcam-recorder`, `video-preview-engine`, `camera-capture`
 - **Depends on:** `SigmaOS-system`
 
