@@ -4,6 +4,7 @@ tier = 3
 stability = "beta"
 language = "rust"
 description = "Webcam photo / video recorder"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/SigmaOS-monologue"]
 
 [contract]
