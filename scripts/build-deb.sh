@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Webcam photo / video recorder
- Webcam photo / video recorder
+ SigmaOS component: Webcam photo / video recorder
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
