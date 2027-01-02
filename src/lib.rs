@@ -5,6 +5,7 @@
 //! state machine, segment rotation, and output naming. V4L2 capture
 //! itself is delegated to the driver/media subsystem.
 
+#![forbid(unsafe_code)]
 /// Supported pixel formats (V4L2 fourcc names).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum PixelFormat {
