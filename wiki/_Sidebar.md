@@ -1,6 +1,7 @@
 ## SigmaOS-webcam-recorder
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-webcam-recorder — Development Plan
 - [webcam-recorder_Wiki](webcam-recorder_Wiki.md) — SigmaOS-webcam-recorder Component Wiki
 
 ## Fleet
